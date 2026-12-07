@@ -7,11 +7,6 @@ from collections import namedtuple
 
 Bracket = namedtuple("Bracket", ["char", "position"])
 
-
-def are_matching(left, right):
-    return (left + right) in ["()", "[]", "{}"]
-
-
 def find_mismatch(text):
     opening_brackets_stack = []
     bracket_pair = {"(": ")", "[": "]", "{": "}"}
@@ -46,17 +41,17 @@ class TestCases(unittest.TestCase):
     def test_sample_inputs(self) -> None:
         """Check complete program input and output."""
         cases = [
-            # ("sample_1", "[]\n", "Success"),
-            # ("sample_2", "{}[]\n", "Success"),
-            # ("sample_3", "[()]\n", "Success"),
-            # ("sample_4", "(())\n", "Success"),
-            # ("sample_5", "{[]}()\n", "Success"),
-            # ("sample_6", "{\n", "1"),
-            # ("sample_7", "{[}\n", "3"),
-            # ("sample_8", "foo(bar);\n", "Success"),
-            # ("sample_9", "foo(bar[i);\n", "10"),
+            ("sample_1", "[]\n", "Success"),
+            ("sample_2", "{}[]\n", "Success"),
+            ("sample_3", "[()]\n", "Success"),
+            ("sample_4", "(())\n", "Success"),
+            ("sample_5", "{[]}()\n", "Success"),
+            ("sample_6", "{\n", "1"),
+            ("sample_7", "{[}\n", "3"),
+            ("sample_8", "foo(bar);\n", "Success"),
+            ("sample_9", "foo(bar[i);\n", "10"),
             ("sample_10", "}\n", "1"),
-            # ("sample_11", "[](()\n", "3"),
+            ("sample_11", "[](()\n", "3"),
         ]
 
         for name, input_text, expected in cases:
