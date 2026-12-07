@@ -1,0 +1,16 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+  {
+    "label": "Debug tests in current file (Zed)",
+    "adapter": "Debugpy",
+    "request": "launch",
+    "module": "unittest",
+    "args": ["discover", "-v", "-s", ".", "-p", "$ZED_FILENAME"],
+    "cwd": "$ZED_DIRNAME",
+    "console": "integratedTerminal",
+    "subProcess": false
+  }
+]
