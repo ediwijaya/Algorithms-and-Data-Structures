@@ -11,6 +11,6 @@
     "args": ["discover", "-v", "-s", ".", "-p", "$ZED_FILENAME"],
     "cwd": "$ZED_DIRNAME",
     "console": "integratedTerminal",
-    "subProcess": false
+    "subProcess": true
   }
 ]
