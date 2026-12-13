@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Run current Python file",
+    "command": "python3",
+    "args": ["\"$ZED_FILE\""],
+    "cwd": "$ZED_DIRNAME"
+  },
+  {
+    "label": "Run tests in current Python file",
+    "command": "python3",
+    "args": ["-m", "unittest", "discover", "-v", "-s", ".", "-p", "\"$ZED_FILENAME\""],
+    "cwd": "$ZED_DIRNAME"
+  }
+]
