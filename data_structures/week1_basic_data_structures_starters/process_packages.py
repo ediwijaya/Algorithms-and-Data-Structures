@@ -3,7 +3,7 @@
 import subprocess
 import sys
 import unittest
-from collections import namedtuple
+from collections import deque, namedtuple
 
 Request = namedtuple("Request", ["arrived_at", "time_to_process"])
 Response = namedtuple("Response", ["was_dropped", "started_at"])
@@ -12,11 +12,23 @@ Response = namedtuple("Response", ["was_dropped", "started_at"])
 class Buffer:
     def __init__(self, size):
         self.size = size
-        self.finish_time = []
+        self.finish_time = deque([])
 
     def process(self, request):
         # write your code here
-        return Response(False, -1)
+        while self.finish_time and self.finish_time[0] <= request.arrived_at:  # fast forward to latest finish time just before new request
+            self.finish_time.popleft()
+        if len(self.finish_time) == 0:  # initial phase or when queue is empty
+            req_arrival_time, req_process_time = request.arrived_at, request.time_to_process
+            self.finish_time.append(req_arrival_time + req_process_time)
+            return Response(False, req_arrival_time)
+        elif len(self.finish_time) > 0 and len(self.finish_time) < self.size:  # at least 1 thing is in queue and fits 1 more
+            req_arrival_time, req_process_time = request.arrived_at, request.time_to_process
+            prev_finish_time = self.finish_time[-1]  # always non decreasing so it is based on the order of entry
+            self.finish_time.append(prev_finish_time + req_process_time)
+            return Response(False, prev_finish_time)
+        else:  # Case when 
+            return Response(True, -1)
 
 
 def process_requests(requests, buffer):
@@ -43,7 +55,7 @@ class TestCases(unittest.TestCase):
             (
                 "full_buffer_then_slot_frees",
                 "2 5\n0 1\n1 1\n1 1\n1 1\n2 2\n",
-                "0\n1\n2\n-1\n3\n",
+                "0\n1\n2\n-1\n3",
             ),  # 3rd 1 1 is dropped because the buffer is 2
         ]
 
