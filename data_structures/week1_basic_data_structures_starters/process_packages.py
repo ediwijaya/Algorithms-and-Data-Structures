@@ -10,25 +10,31 @@ Response = namedtuple("Response", ["was_dropped", "started_at"])
 
 
 class Buffer:
-    def __init__(self, size):
-        self.size = size
-        self.finish_time = deque([])
+    """Schedule packets in arrival order with a fixed buffer capacity."""
 
-    def process(self, request):
-        # write your code here
-        while self.finish_time and self.finish_time[0] <= request.arrived_at:  # fast forward to latest finish time just before new request
+    def __init__(self, size: int) -> None:
+        self.size = size
+        self.finish_time: deque[int] = deque()
+
+    def process(self, request: Request) -> Response:
+        """Return a packet's scheduled start time or mark it as dropped.
+
+        Args:
+            request: The next packet in non-decreasing arrival order.
+
+        Returns:
+            The acceptance decision and start time, or -1 if dropped.
+        """
+        arrival_time = request.arrived_at
+        while self.finish_time and self.finish_time[0] <= arrival_time:
             self.finish_time.popleft()
-        if len(self.finish_time) == 0:  # initial phase or when queue is empty
-            req_arrival_time, req_process_time = request.arrived_at, request.time_to_process
-            self.finish_time.append(req_arrival_time + req_process_time)
-            return Response(False, req_arrival_time)
-        elif len(self.finish_time) > 0 and len(self.finish_time) < self.size:  # at least 1 thing is in queue and fits 1 more
-            req_arrival_time, req_process_time = request.arrived_at, request.time_to_process
-            prev_finish_time = self.finish_time[-1]  # always non decreasing so it is based on the order of entry
-            self.finish_time.append(prev_finish_time + req_process_time)
-            return Response(False, prev_finish_time)
-        else:  # Case when 
+
+        if len(self.finish_time) >= self.size:
             return Response(True, -1)
+
+        start_time = self.finish_time[-1] if self.finish_time else arrival_time
+        self.finish_time.append(start_time + request.time_to_process)
+        return Response(False, start_time)
 
 
 def process_requests(requests, buffer):
@@ -50,13 +56,13 @@ class TestCases(unittest.TestCase):
                 "single_buffer_full",
                 "1 2\n0 1\n0 1\n",
                 "0\n-1",
-            ),  # 2nd 0 1 is dropped because the buffer is 1
+            ),
             ("single_buffer_consecutive", "1 2\n0 1\n1 1\n", "0\n1"),
             (
                 "full_buffer_then_slot_frees",
                 "2 5\n0 1\n1 1\n1 1\n1 1\n2 2\n",
                 "0\n1\n2\n-1\n3",
-            ),  # 3rd 1 1 is dropped because the buffer is 2
+            ),
         ]
 
         for name, input_text, expected in cases:
