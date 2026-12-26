@@ -21,17 +21,13 @@ class Database:
 			return False
 
 		if self.ranks[src_parent] > self.ranks[dst_parent]:
-			self.parents[dst_parent] = src_parent
-			self.row_counts[src_parent] += self.row_counts[dst_parent]
-			self.row_counts[dst_parent] = 0
-			self.max_row_count = max(self.row_counts[src_parent], self.max_row_count)
-		else:
-			self.parents[src_parent] = dst_parent
-			if self.ranks[src_parent] == self.ranks[dst_parent]:
-				self.ranks[dst_parent] += 1
-			self.row_counts[dst_parent] += self.row_counts[src_parent]
-			self.row_counts[src_parent] = 0
-			self.max_row_count = max(self.row_counts[dst_parent], self.max_row_count)
+			dst_parent, src_parent = src_parent, dst_parent
+		self.parents[src_parent] = dst_parent
+		if self.ranks[src_parent] == self.ranks[dst_parent]:
+			self.ranks[dst_parent] += 1
+		self.row_counts[dst_parent] += self.row_counts[src_parent]
+		self.row_counts[src_parent] = 0
+		self.max_row_count = max(self.row_counts[dst_parent], self.max_row_count)
 		return True
 
 	def get_parent(self, table):  # symlink
