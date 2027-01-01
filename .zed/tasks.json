@@ -3,12 +3,14 @@
     "label": "Run current Python file",
     "command": "python3",
     "args": ["\"$ZED_FILE\""],
-    "cwd": "$ZED_DIRNAME"
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["python-module-main-method"]
   },
   {
     "label": "Run tests in current Python file",
     "command": "python3",
     "args": ["-m", "unittest", "discover", "-v", "-s", ".", "-p", "\"$ZED_FILENAME\""],
-    "cwd": "$ZED_DIRNAME"
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["python-unittest-class"]
   }
 ]

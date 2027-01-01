@@ -1,0 +1,11 @@
+{
+  "languages": {
+    "Python": {
+      "tasks": {
+        "variables": {
+          "TEST_RUNNER": "unittest"
+        }
+      }
+    }
+  }
+}
