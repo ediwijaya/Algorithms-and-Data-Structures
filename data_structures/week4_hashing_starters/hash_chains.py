@@ -70,8 +70,8 @@ class TestCases(unittest.TestCase):
         """Check complete program input and output."""
         cases = [
             ("sample_1",
-                "5\n12\nadd world\nadd Hell0\ncheck 4\nfind World\nfind world\ndel world\ncheck 4\ndel Hell0\nadd luck\nadd GooD\ncheck 2\ndel good\n",
-                "Hell0 world\nno\nyes\nHell0\nGooD luck"),
+                "5\n12\nadd world\nadd HellO\ncheck 4\nfind World\nfind world\ndel world\ncheck 4\ndel HellO\nadd luck\nadd GooD\ncheck 2\ndel good\n",
+                "HellO world\nno\nyes\nHellO\nGooD luck"),
             ("sample_2",
                 "4\n8\nadd test\nadd test\nfind test\ndel test\nfind test\nfind Test\nadd Test\nfind Test\n", 
                 "yes\nno\nno\nyes"),
